@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pocketbotwin:c8:v1",
+  "type": "object",
+  "properties": {
+    "feature": {
+      "type": "string"
+    },
+    "operation": {
+      "type": "string"
+    },
+    "code": {
+      "type": "string"
+    },
+    "userMessage": {
+      "type": "string"
+    },
+    "retryable": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "feature",
+    "operation",
+    "code",
+    "userMessage"
+  ],
+  "additionalProperties": true
+}

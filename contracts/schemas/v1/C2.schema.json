@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pocketbotwin:c2:v1",
+  "type": "object",
+  "properties": {
+    "connectionId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "checkedAtEpochMillis": {
+      "type": "integer"
+    },
+    "flags": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "connectionId",
+    "checkedAtEpochMillis",
+    "flags"
+  ],
+  "additionalProperties": true
+}

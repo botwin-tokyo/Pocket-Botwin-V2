@@ -1,0 +1,32 @@
+[
+  {
+    "id": "sample:march",
+    "name": "March in place",
+    "category": "Sample exercises",
+    "instructions": [
+      "Stand tall. Lift one knee, lower it, and alternate sides."
+    ],
+    "fields": [
+      "duration"
+    ],
+    "images": [
+      "march/pose.webp"
+    ],
+    "mediaComplete": true
+  },
+  {
+    "id": "sample:squat",
+    "name": "Bodyweight squat",
+    "category": "Sample exercises",
+    "instructions": [
+      "Stand with feet apart. Bend your knees to lower yourself, then stand up."
+    ],
+    "fields": [
+      "repetition"
+    ],
+    "images": [
+      "squat/pose.webp"
+    ],
+    "mediaComplete": true
+  }
+]

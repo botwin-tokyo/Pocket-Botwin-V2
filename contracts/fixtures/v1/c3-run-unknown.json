@@ -1,0 +1,12 @@
+{
+  "type": "execute_shell",
+  "context": {
+    "requestId": "demo-request",
+    "connectionId": "demo-connection",
+    "schemaVersion": 1,
+    "runId": "demo-run",
+    "eventId": "event-1",
+    "sequence": 1,
+    "observedAtEpochMillis": 1790769600000
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "connectionId": "demo",
+  "checkedAtEpochMillis": 1,
+  "flags": {
+    "TEXT": {
+      "available": true,
+      "evidence": "DECLARED"
+    }
+  }
+}

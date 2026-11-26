@@ -1,0 +1,12 @@
+[
+  {
+    "path": "march/pose.webp",
+    "sha256": "cc4c96fe004aa7da57aae7f3ab50d8e9f28c2402b14b88807c5d5a365482cc71",
+    "role": "instruction_step"
+  },
+  {
+    "path": "squat/pose.webp",
+    "sha256": "49db0695968e35b38b023c36f273eb4407351d2c6909c763587f9dcf2ad4fb14",
+    "role": "instruction_step"
+  }
+]

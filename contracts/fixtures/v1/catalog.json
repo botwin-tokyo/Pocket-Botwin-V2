@@ -1,0 +1,194 @@
+[
+  {
+    "file": "c1-profile-success.json",
+    "contract": "C1",
+    "schemaValid": true,
+    "semantic": "valid"
+  },
+  {
+    "file": "c1-profile-empty.json",
+    "contract": "C1",
+    "schemaValid": false,
+    "semantic": "invalid"
+  },
+  {
+    "file": "c1-profile-unknown-field.json",
+    "contract": "C1",
+    "schemaValid": true,
+    "semantic": "valid"
+  },
+  {
+    "file": "c2-capabilities-empty.json",
+    "contract": "C2",
+    "schemaValid": true,
+    "semantic": "valid"
+  },
+  {
+    "file": "c2-capabilities-success.json",
+    "contract": "C2",
+    "schemaValid": true,
+    "semantic": "valid"
+  },
+  {
+    "file": "c3-run-accepted.json",
+    "contract": "C3",
+    "schemaValid": true,
+    "semantic": "valid"
+  },
+  {
+    "file": "c3-run-completed.json",
+    "contract": "C3",
+    "schemaValid": true,
+    "semantic": "valid"
+  },
+  {
+    "file": "c3-run-disconnected.json",
+    "contract": "C3",
+    "schemaValid": true,
+    "semantic": "valid"
+  },
+  {
+    "file": "c3-run-duplicate.json",
+    "contract": "C3",
+    "schemaValid": true,
+    "semantic": "valid"
+  },
+  {
+    "file": "c3-run-reordered.json",
+    "contract": "C3",
+    "schemaValid": true,
+    "semantic": "valid"
+  },
+  {
+    "file": "c3-run-unknown.json",
+    "contract": "C3",
+    "schemaValid": false,
+    "semantic": "invalid"
+  },
+  {
+    "file": "c3-run-newer-schema.json",
+    "contract": "C3",
+    "schemaValid": false,
+    "semantic": "invalid"
+  },
+  {
+    "file": "c4-card-success.json",
+    "contract": "C4",
+    "schemaValid": true,
+    "semantic": "valid"
+  },
+  {
+    "file": "c4-card-unknown.json",
+    "contract": "C4",
+    "schemaValid": true,
+    "semantic": "safe_text"
+  },
+  {
+    "file": "c4-card-missing-record.json",
+    "contract": "C4",
+    "schemaValid": true,
+    "semantic": "safe_text"
+  },
+  {
+    "file": "c5-approval-success.json",
+    "contract": "C5",
+    "schemaValid": true,
+    "semantic": "valid"
+  },
+  {
+    "file": "c5-approval-expired.json",
+    "contract": "C5",
+    "schemaValid": true,
+    "semantic": "expired"
+  },
+  {
+    "file": "c5-approval-denied.json",
+    "contract": "C5",
+    "schemaValid": true,
+    "semantic": "denied"
+  },
+  {
+    "file": "c6-speech-unavailable.json",
+    "contract": "C6",
+    "schemaValid": true,
+    "semantic": "valid"
+  },
+  {
+    "file": "c6-speech-success.json",
+    "contract": "C6",
+    "schemaValid": true,
+    "semantic": "valid"
+  },
+  {
+    "file": "c7-sync-local-only.json",
+    "contract": "C7",
+    "schemaValid": true,
+    "semantic": "valid"
+  },
+  {
+    "file": "c7-sync-conflict.json",
+    "contract": "C7",
+    "schemaValid": true,
+    "semantic": "valid"
+  },
+  {
+    "file": "c8-error-denied.json",
+    "contract": "C8",
+    "schemaValid": true,
+    "semantic": "valid"
+  },
+  {
+    "file": "c8-error-unavailable.json",
+    "contract": "C8",
+    "schemaValid": true,
+    "semantic": "valid"
+  },
+  {
+    "file": "malformed-payload.json",
+    "contract": "C3",
+    "schemaValid": false,
+    "semantic": "invalid_json"
+  },
+  {
+    "file": "c2-capabilities-malformed.json",
+    "contract": "C2",
+    "schemaValid": false,
+    "semantic": "invalid"
+  },
+  {
+    "file": "c2-capabilities-unverified.json",
+    "contract": "C2",
+    "schemaValid": true,
+    "semantic": "valid"
+  },
+  {
+    "file": "c4-card-newer-schema.json",
+    "contract": "C4",
+    "schemaValid": false,
+    "semantic": "invalid"
+  },
+  {
+    "file": "c5-approval-malformed.json",
+    "contract": "C5",
+    "schemaValid": false,
+    "semantic": "invalid"
+  },
+  {
+    "file": "c6-speech-unknown.json",
+    "contract": "C6",
+    "schemaValid": false,
+    "semantic": "invalid"
+  },
+  {
+    "file": "c7-sync-unknown.json",
+    "contract": "C7",
+    "schemaValid": false,
+    "semantic": "invalid"
+  },
+  {
+    "file": "c8-error-malformed.json",
+    "contract": "C8",
+    "schemaValid": false,
+    "semantic": "invalid"
+  }
+]

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pocketbotwin:c5:v1",
+  "type": "object",
+  "properties": {
+    "actionId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "requestId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "connectionId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "operation": {
+      "type": "string"
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "destination": {
+      "type": "string"
+    },
+    "affectedResource": {
+      "type": "string"
+    },
+    "expiresAtEpochMillis": {
+      "type": "integer"
+    },
+    "immutableDigest": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "actionId",
+    "requestId",
+    "connectionId",
+    "operation",
+    "purpose",
+    "destination",
+    "affectedResource",
+    "expiresAtEpochMillis",
+    "immutableDigest"
+  ],
+  "additionalProperties": true
+}

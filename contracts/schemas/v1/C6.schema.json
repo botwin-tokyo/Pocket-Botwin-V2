@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pocketbotwin:c6:v1",
+  "type": "object",
+  "properties": {
+    "profileId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "availability": {
+      "type": "string",
+      "enum": [
+        "AVAILABLE_OFFLINE",
+        "MODEL_DOWNLOAD_REQUIRED",
+        "NETWORK_REQUIRED",
+        "UNSUPPORTED_LANGUAGE",
+        "UNAVAILABLE",
+        "ERROR"
+      ]
+    },
+    "checkedAtEpochMillis": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "profileId",
+    "availability",
+    "checkedAtEpochMillis"
+  ],
+  "additionalProperties": true
+}

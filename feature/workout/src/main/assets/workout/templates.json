@@ -1,0 +1,27 @@
+[
+  {
+    "id": "template:sample",
+    "name": "Sample movement routine",
+    "template": true,
+    "entries": [
+      {
+        "id": "step-0",
+        "exerciseId": "sample:march",
+        "targets": [
+          {
+            "durationSeconds": 30
+          }
+        ]
+      },
+      {
+        "id": "step-1",
+        "exerciseId": "sample:squat",
+        "targets": [
+          {
+            "reps": 5
+          }
+        ]
+      }
+    ]
+  }
+]

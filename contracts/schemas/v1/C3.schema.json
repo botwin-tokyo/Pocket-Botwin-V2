@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:pocketbotwin:c3:v1",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": [
+        "accepted",
+        "text_delta",
+        "completed",
+        "disconnected",
+        "approval_required",
+        "failed",
+        "interrupted",
+        "stopped",
+        "unknown_outcome",
+        "tool_progress",
+        "card"
+      ]
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "requestId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "connectionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "runId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "eventId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sequence": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "requestId",
+        "connectionId",
+        "schemaVersion"
+      ],
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "type",
+    "context"
+  ],
+  "additionalProperties": true
+}

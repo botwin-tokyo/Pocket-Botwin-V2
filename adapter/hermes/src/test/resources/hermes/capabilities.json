@@ -1,0 +1,80 @@
+{
+  "object": "hermes.api_server.capabilities",
+  "platform": "hermes-agent",
+  "model": "hermes-agent",
+  "auth": {
+    "type": "bearer",
+    "required": true
+  },
+  "runtime": {
+    "mode": "server_agent",
+    "tool_execution": "server",
+    "split_runtime": false
+  },
+  "features": {
+    "run_submission": true,
+    "run_status": true,
+    "run_events_sse": true,
+    "run_stop": true,
+    "run_approval_response": true,
+    "run_steer": true,
+    "session_resources": true,
+    "reasoning_streaming": true,
+    "runs_idempotency": {
+      "supported": true,
+      "durable": true,
+      "retention_seconds": 86400
+    },
+    "session_continuity_header": "X-Hermes-Session-Id",
+    "session_key_header": "X-Hermes-Session-Key",
+    "browser_extension_control": {
+      "enabled": false,
+      "protocol_version": 1
+    },
+    "future_metadata": {
+      "ignored": true
+    }
+  },
+  "endpoints": {
+    "runs": {
+      "method": "POST",
+      "path": "/v1/runs"
+    },
+    "run_status": {
+      "method": "GET",
+      "path": "/v1/runs/{run_id}"
+    },
+    "run_events": {
+      "method": "GET",
+      "path": "/v1/runs/{run_id}/events"
+    },
+    "run_stop": {
+      "method": "POST",
+      "path": "/v1/runs/{run_id}/stop"
+    },
+    "run_approval": {
+      "method": "POST",
+      "path": "/v1/runs/{run_id}/approval"
+    },
+    "run_steer": {
+      "method": "POST",
+      "path": "/v1/runs/{run_id}/steer"
+    },
+    "sessions": {
+      "method": "GET",
+      "path": "/api/sessions"
+    },
+    "session_create": {
+      "method": "POST",
+      "path": "/api/sessions"
+    },
+    "session": {
+      "method": "GET",
+      "path": "/api/sessions/{session_id}"
+    },
+    "session_messages": {
+      "method": "GET",
+      "path": "/api/sessions/{session_id}/messages"
+    }
+  }
+}

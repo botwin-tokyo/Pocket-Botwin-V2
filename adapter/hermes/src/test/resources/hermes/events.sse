@@ -1,0 +1,19 @@
+: open
+
+id: 0
+data: {"event":"message.delta","run_id":"run_1","timestamp":1,"seq":0,"delta":"Hello "}
+
+id: 1
+data: {"event":"reasoning.available","run_id":"run_1","timestamp":1,"seq":1,"text":"private reasoning must not be shown"}
+
+id: 2
+data: {"event":"tool.started","run_id":"run_1","timestamp":1,"seq":2,"tool":"terminal","preview":"secret-bearing command is not copied"}
+
+id: 3
+data: {"event":"message.delta","run_id":"run_1","timestamp":1,"seq":3,"delta":"🌍"}
+
+id: 4
+data: {"event":"run.completed","run_id":"run_1","timestamp":1,"seq":4,"output":"Hello 🌍","completed":true,"partial":false,"interrupted":false}
+
+: stream closed
+

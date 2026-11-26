@@ -1,0 +1,7 @@
+{
+  "feature": "capture",
+  "operation": "camera",
+  "code": "PERMISSION_DENIED",
+  "userMessage": "Camera permission was denied. You can still type.",
+  "retryable": false
+}

@@ -1,0 +1,13 @@
+{
+  "type": "text_delta",
+  "context": {
+    "requestId": "demo-request",
+    "connectionId": "demo-connection",
+    "schemaVersion": 1,
+    "runId": "demo-run",
+    "eventId": "event-1",
+    "sequence": 1,
+    "observedAtEpochMillis": 1790769600000
+  },
+  "text": "This exact event is deliberately replayable in a test"
+}

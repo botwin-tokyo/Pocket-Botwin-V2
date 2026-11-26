@@ -1,0 +1,49 @@
+# Optional owner-reviewed systemd template. This file does not install or start a service.
+# Prerequisites: owner-installed Python >=3.11, checkout under /opt/pocketbotwinv2,
+# dedicated unprivileged pocket-sync OS user, private owner-provisioned auth file.
+[Unit]
+Description=Pocket optional loopback sync store
+After=network.target
+ConditionPathIsDirectory=/opt/pocketbotwinv2/companion/pocket_sync
+ConditionPathExists=/etc/pocket-sync/devices.json
+
+[Service]
+Type=simple
+User=pocket-sync
+Group=pocket-sync
+WorkingDirectory=/opt/pocketbotwinv2/companion
+Environment=PYTHONPATH=/opt/pocketbotwinv2/companion
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 -m pocket_sync.server --database /var/lib/pocket-sync/pocket.sqlite serve --auth-file /etc/pocket-sync/devices.json --bind 127.0.0.1 --port 8789
+StateDirectory=pocket-sync
+StateDirectoryMode=0700
+UMask=0077
+Restart=on-failure
+RestartSec=10s
+TimeoutStopSec=15s
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+LockPersonality=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+ReadWritePaths=/var/lib/pocket-sync
+LimitNOFILE=256
+TasksMax=32
+MemoryMax=256M
+# Application logs no content or credentials; no unbounded Python console log sink.
+StandardOutput=null
+StandardError=null
+
+[Install]
+WantedBy=multi-user.target

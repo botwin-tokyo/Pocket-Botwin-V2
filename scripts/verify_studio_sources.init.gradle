@@ -1,0 +1,79 @@
+// Opt-in local check: ./gradlew -I scripts/verify_studio_sources.init.gradle verifyStudioSources
+// Run with strict dependency verification. Never generate trust metadata here.
+settingsEvaluated { settings ->
+    settings.dependencyResolutionManagement.repositories.each {
+        it.content { notForConfigurations('studioSourceAudit') }
+    }
+    // Resolve exact archives without selecting a multiplatform library variant.
+    ['https://dl.google.com/dl/android/maven2', 'https://repo.maven.apache.org/maven2'].each { endpoint ->
+        settings.dependencyResolutionManagement.repositories.ivy {
+            url = uri(endpoint)
+            patternLayout {
+                artifact '[organisation]/[module]/[revision]/[artifact]-[revision]-[classifier].[ext]'
+                m2compatible = true
+            }
+            metadataSources { artifact() }
+            content { onlyForConfigurations('studioSourceAudit') }
+        }
+    }
+    settings.dependencyResolutionManagement.repositories.ivy {
+        name = 'Gradle distributions'
+        url = uri('https://services.gradle.org/distributions')
+        patternLayout { artifact '[artifact]-[revision]-[classifier].[ext]' }
+        metadataSources { artifact() }
+        content { includeModule('gradle', 'gradle') }
+    }
+}
+gradle.projectsEvaluated {
+    rootProject.tasks.register('verifyStudioSources') {
+        doLast {
+            def metadata = new groovy.xml.XmlSlurper(false, false).parse(rootProject.file('gradle/verification-metadata.xml'))
+            int count = 0
+            metadata.components.component.each { component ->
+                if (component.artifact.any { it.@name.text().endsWith('-samples-sources.jar') }) {
+                    def samples = rootProject.configurations.create('studioSampleAudit')
+                    samples.transitive = false
+                    samples.attributes {
+                        attribute(org.gradle.api.attributes.Category.CATEGORY_ATTRIBUTE, rootProject.objects.named(org.gradle.api.attributes.Category, 'documentation'))
+                        attribute(org.gradle.api.attributes.DocsType.DOCS_TYPE_ATTRIBUTE, rootProject.objects.named(org.gradle.api.attributes.DocsType, 'sources'))
+                    }
+                    def dependency = rootProject.dependencies.create("${component.@group}:${component.@name}:${component.@version}")
+                    def moduleDir = new File(gradle.gradleUserHomeDir, "caches/modules-2/files-2.1/${component.@group}/${component.@name}/${component.@version}")
+                    def moduleFile = rootProject.fileTree(moduleDir).matching { include '**/*.module' }.singleFile
+                    def module = new groovy.json.JsonSlurper().parse(moduleFile)
+                    def variant = module.variants.find { v -> v.files?.any { it.name.endsWith('-samples-sources.jar') } }
+                    assert variant != null: 'Missing samples variant in ' + moduleFile
+                    if (variant.attributes['org.jetbrains.kotlin.platform.type']) {
+                        samples.attributes.attribute(org.gradle.api.attributes.Attribute.of('org.jetbrains.kotlin.platform.type', String), variant.attributes['org.jetbrains.kotlin.platform.type'])
+                    }
+                    if (variant.attributes['org.gradle.usage']) {
+                        samples.attributes.attribute(org.gradle.api.attributes.Usage.USAGE_ATTRIBUTE, rootProject.objects.named(org.gradle.api.attributes.Usage, variant.attributes['org.gradle.usage']))
+                    }
+                    samples.dependencies.add(dependency)
+                    def files = samples.files
+                    component.artifact.findAll { it.@name.text().endsWith('-samples-sources.jar') }.each { sample ->
+                        assert files.any { it.name == sample.@name.text() }: 'Sample archive was not resolved: ' + sample.@name
+                        println('Verified IDE sample archive: ' + sample.@name)
+                        count++
+                    }
+                    rootProject.configurations.remove(samples)
+                }
+                component.artifact.each { artifact ->
+                    def name = artifact.@name.text()
+                    if (name.endsWith('-samples-sources.jar')) return
+                    def prefix = "${component.@name}-${component.@version}-"
+                    def suffix = name.startsWith(prefix) && (name.endsWith('-sources.jar') || name.endsWith('-javadoc.jar')) ? name.substring(prefix.length(), name.length() - 4) + '@jar' : name.endsWith('-src.zip') ? 'src@zip' : null
+                    if (suffix != null) {
+                        def coordinate = "${component.@group}:${component.@name}:${component.@version}:${suffix}"
+                        def configuration = rootProject.configurations.create('studioSourceAudit')
+                        configuration.dependencies.add(rootProject.dependencies.create(coordinate))
+                        configuration.transitive = false
+                        configuration.files.each { println('Verified IDE archive: ' + it.name); count++ }
+                        rootProject.configurations.remove(configuration)
+                    }
+                }
+            }
+            println("Strictly verified ${count} IDE archives")
+        }
+    }
+}

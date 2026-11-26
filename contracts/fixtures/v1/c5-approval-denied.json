@@ -1,0 +1,12 @@
+{
+  "actionId": "demo-action",
+  "requestId": "demo-request",
+  "connectionId": "demo-connection",
+  "operation": "Read selected note",
+  "purpose": "Use selected context",
+  "destination": "Demo environment",
+  "affectedResource": "Example note",
+  "expiresAtEpochMillis": 1790769600001,
+  "immutableDigest": "demo-immutable-digest",
+  "decision": "DENY"
+}

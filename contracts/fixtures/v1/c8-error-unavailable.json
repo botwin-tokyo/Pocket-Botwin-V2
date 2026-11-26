@@ -1,0 +1,7 @@
+{
+  "feature": "speech",
+  "operation": "probe",
+  "code": "UNAVAILABLE",
+  "userMessage": "Speech is unavailable. Text input remains available.",
+  "retryable": false
+}

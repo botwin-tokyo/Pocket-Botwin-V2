@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "type": "schedule",
+  "title": "Today",
+  "fallbackText": "Planning · 10:00",
+  "recordRef": {
+    "kind": "CALENDAR_EVENT",
+    "id": "demo-event"
+  },
+  "fields": {
+    "time": "10:00"
+  }
+}

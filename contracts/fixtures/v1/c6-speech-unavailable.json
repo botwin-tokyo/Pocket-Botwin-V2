@@ -1,0 +1,6 @@
+{
+  "profileId": "demo-stt",
+  "availability": "UNAVAILABLE",
+  "checkedAtEpochMillis": 1790769600000,
+  "reason": "No verified on-device recognizer"
+}

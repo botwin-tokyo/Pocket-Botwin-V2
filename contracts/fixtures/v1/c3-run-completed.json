@@ -1,0 +1,13 @@
+{
+  "type": "completed",
+  "context": {
+    "requestId": "demo-request",
+    "connectionId": "demo-connection",
+    "schemaVersion": 1,
+    "runId": "demo-run",
+    "eventId": "event-2",
+    "sequence": 2,
+    "observedAtEpochMillis": 1790769600000
+  },
+  "finalText": "DEMO · Complete"
+}

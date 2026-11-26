@@ -1,0 +1,13 @@
+{
+  "connectionId": "demo-connection",
+  "checkedAtEpochMillis": 1790769600000,
+  "flags": {
+    "TEXT": {
+      "available": true,
+      "evidence": "VERIFIED"
+    }
+  },
+  "protocolVersions": {
+    "demo": "1"
+  }
+}
